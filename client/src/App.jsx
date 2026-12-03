@@ -42,7 +42,7 @@ const App = () => {
       <Route path="/password/forgot" element={<ForgotPassword />} />
       <Route path="/otp-verification/:email" element={<OTP />} />
       <Route path="/password/reset/:token" element={<ResetPassword />} />
-      </Routes>
+      </Routes> 
       <ToastContainer theme="dark"/>
     </Router>
   )

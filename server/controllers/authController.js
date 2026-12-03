@@ -21,7 +21,7 @@ export const register  = catchAsyncError( async (req , res, next) => {
    
     if(validationError){
         return next(new ErrorHandler(validationError, 400));
-    }
+    } 
 
   
     const isRegistered = await User.findOne({email, accountVerified: true});

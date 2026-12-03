@@ -156,7 +156,7 @@ export const resetAuthSlice = () => (dispatch) => {
     dispatch(authSlice.actions.resetAuthSlice())
 }
 
-export const register = (data) => async(dispatch) => {
+export const register = (data) => async(dispatch) => { 
      dispatch(authSlice.actions.registerRequest())
      await axios.post("https://library-management-system-5-n54s.onrender.com/api/v1/auth/register",data, {
         withCredentials: true,
@@ -281,4 +281,4 @@ export const updatePassword = (data) => async(dispatch) => {
     })
 }
 
-export default authSlice.reducer;
+export default authSlice.reducer; 

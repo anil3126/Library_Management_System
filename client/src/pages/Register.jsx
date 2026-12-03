@@ -29,7 +29,7 @@ const Register = () => {
     useEffect(()=>{
        if(message){
         toast.success(message);
-        dispatch(resetAuthSlice())
+        dispatch(resetAuthSlice()) 
          NavigateTo(`/otp-verification/${email}`)
        }
        

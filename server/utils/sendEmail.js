@@ -1,30 +1,31 @@
-import { BrevoClient } from '@getbrevo/brevo';
+import nodemailer from "nodemailer";
 
-const brevo = new BrevoClient({
-  apiKey: process.env.BREVO_API_KEY,
+const transporter = nodemailer.createTransport({
+    service: "gmail",
+    auth: {
+        user: process.env.SMTP_MAIL,
+        pass: process.env.SMTP_PASSWORD,
+    },
 });
 
 export const sendEmail = async ({ email, subject, message }) => {
-  console.log("--- DEBUG INFO ---");
-  console.log(
-    "Key Length:",
-    process.env.BREVO_API_KEY ? process.env.BREVO_API_KEY.length : "UNDEFINED"
-  );
-  console.log("Sender:", process.env.BREVO_SENDER_EMAIL);
-  console.log("------------------");
+    try {
+        const info = await transporter.sendMail({
+            from: {
+                name: "Bookworm Library",
+                address: process.env.SMTP_MAIL,
+            },
+            to: email,
+            subject: subject,
+            html: message,
+        });
 
-  try {
-    await brevo.transactionalEmails.sendTransacEmail({
-      subject: subject,
-      htmlContent: message,
-      sender: {
-        name: "Bookworm Library",
-        email: process.env.BREVO_SENDER_EMAIL,
-      },
-      to: [{ email }],
-    });
-  } catch (error) {
-    const errMsg = error?.body?.message || error.message;
-    throw new Error(errMsg || "Failed to send email");
-  }
+        console.log("Email sent:", info.messageId);
+
+        return info;
+
+    } catch (error) {
+        console.error("Email error:", error);
+        throw new Error(error.message || "Failed to send email");
+    }
 };
