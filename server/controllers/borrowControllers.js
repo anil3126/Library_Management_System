@@ -16,7 +16,7 @@ export const recordBorrowedBook = catchAsyncError(async (req ,res ,next)=>{
    )
 
      if(!book)  return next(new ErrorHandler("Book not found.",404));
-     if(!user)  return next(new ErrorHandler("User not found",404));
+     if(!user)  return next(new ErrorHandler("User not found",404)); 
      
      if(book.quantity === 0){
         return next(new ErrorHandler("Book is not Available.",400));

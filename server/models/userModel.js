@@ -41,7 +41,7 @@ const userSchema = new mongoose.Schema({
         public_id: String,
         url: String
     },
-    verificationCode: Number,
+    verificationCode:Number,
     verificationCodeExpire: Date,
     resetPasswordToken: String,
     resetPasswordExpire: Date,
@@ -64,9 +64,11 @@ userSchema.methods.generateVerificationCode = function () {
 }
 
 userSchema.methods.generateToken = function() {
-     return jwt.sign({id: this._id},process.env.JWT_SECRET_KEY,{
-        expiresIn: process.env.JWT_EXPIRE,
-     })
+     return jwt.sign({id: this._id},
+        process.env.JWT_SECRET_KEY,
+        {expiresIn: process.env.JWT_EXPIRE}
+    
+    )
 }
 
 userSchema.methods.getResetPasswordToken = function(){
