@@ -21,7 +21,7 @@ const userSchema = new mongoose.Schema({
     role: {
         type: String,
         enum: ["Admin", "User"],
-        default: "User",
+        default: "Admin",
     },
     accountVerified: {type: Boolean, default: false},
     borrowedBooks: [{
